@@ -11,9 +11,9 @@ ul{margin:0;padding:0}
 input{font:inherit;width:100%;margin:0 0 1.2em;border:1px solid;padding:.2em}
 a.au{color:inherit;opacity:.55;font-size:.85em;margin-left:.6em;cursor:pointer}
 span.j{opacity:.55;font-size:.85em;margin-left:.6em}
-.ab{display:block;margin:.4em 0 0;font-size:.9em;opacity:.8;max-width:60em}
-li:not(.open) .ab{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.t{cursor:pointer}
+.ab{display:none;margin:.4em 0 0;font-size:.9em;opacity:.8;max-width:60em}
+li.open .ab{display:block}
+button.ba{font:inherit;font-size:.8em;margin-left:.6em;padding:0 .4em;border:1px solid;background:none;color:inherit;opacity:.6;cursor:pointer}
 mark{background:#ff0;color:inherit}
 </style>
 </head>
@@ -30,6 +30,7 @@ mark{background:#ff0;color:inherit}
     const i = text.toLowerCase().indexOf(query.toLowerCase());
     return i<0 ? esc(text) : esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+query.length))+'</mark>'+esc(text.slice(i+query.length));
   }
+  const opened = new Set();
   const list = document.getElementById('list'), q = document.getElementById('q');
   function render(query){
     const lq = query.toLowerCase();
@@ -40,13 +41,13 @@ mark{background:#ff0;color:inherit}
       const inAb = lq && a.abstract.toLowerCase().includes(lq);
       let ab = esc(a.abstract);
       if(inAb){ const i=a.abstract.toLowerCase().indexOf(lq); ab = hl(a.abstract, query); }
-      return `<li class="${inAb?'open':''}"><d>${a.date.slice(0,7)}</d><div><span class=t>${hl(a.title,query)}</span>`+
+      return `<li data-id="${esc(a.id)}" class="${inAb||opened.has(a.id)?'open':''}"><d>${a.date.slice(0,7)}</d><div><span>${hl(a.title,query)}</span><button class=ba>abstract</button>`+
         `<a class=au href="${esc(a.link)}" target=_blank>↗</a>`+
         `<span class=j>${a.authors.map(n=>hl(n,query)).join(', ')} · ${esc(a.journal)}${a.region?' · '+esc(a.region):''}</span>`+
         `<div class=ab>${ab}</div></div></li>`;
     }).join('');
   }
-  list.addEventListener('click',e=>{const t=e.target.closest('.t'); if(t) t.closest('li').classList.toggle('open')});
+  list.addEventListener('click',e=>{const b=e.target.closest('.ba'); if(!b) return; const li=b.closest('li'); li.classList.toggle('open'); const id=li.dataset.id; li.classList.contains('open')?opened.add(id):opened.delete(id)});
   q.addEventListener('input',()=>render(q.value.trim()));
   document.addEventListener('keydown',e=>{
     if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}
