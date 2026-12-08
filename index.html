@@ -43,7 +43,7 @@ mark{background:#ff0;color:inherit}
       if(inAb){ const i=a.abstract.toLowerCase().indexOf(lq); ab = hl(a.abstract, query); }
       return `<li data-id="${esc(a.id)}" class="${inAb||opened.has(a.id)?'open':''}"><d>${a.date.slice(0,7)}</d><div><span>${hl(a.title,query)}</span><button class=ba>abstract</button>`+
         `<a class=au href="${esc(a.link)}" target=_blank>↗</a>`+
-        `<span class=j>${a.authors.map(n=>hl(n,query)).join(', ')} · ${esc(a.journal)}${a.region?' · '+esc(a.region):''}</span>`+
+        `<span class=j>${a.authors.map(n=>hl(n,query)).join(', ')} · <i>${hl(a.journal,query)}</i>${a.region?' · '+esc(a.region):''}</span>`+
         `<div class=ab>${ab}</div></div></li>`;
     }).join('');
   }
