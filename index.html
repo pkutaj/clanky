@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>články</title>
+<style>
+d{width:4.5em;flex:none}
+li{display:flex;margin:0 0 .9em}
+ul{margin:0;padding:0}
+input{font:inherit;width:100%;margin:0 0 1.2em;border:1px solid;padding:.2em}
+a.au{color:inherit;opacity:.55;font-size:.85em;margin-left:.6em;cursor:pointer}
+span.j{opacity:.55;font-size:.85em;margin-left:.6em}
+.ab{display:none;margin:.4em 0 0;font-size:.9em;opacity:.8;max-width:60em}
+li.open .ab{display:block}
+.t{cursor:pointer}
+mark{background:#ff0;color:inherit}
+</style>
+</head>
+<body>
+<input id=q type=text placeholder="/ to search titles, authors and abstracts" autocomplete=off spellcheck=false>
+<div id=cnt style="margin:0 0 1em;opacity:.6"></div>
+<ul id=list></ul>
+<script>
+(async function(){
+  const arts = await (await fetch('articles.json')).json();
+  const esc = s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function hl(text, query){
+    if(!query) return esc(text);
+    const i = text.toLowerCase().indexOf(query.toLowerCase());
+    return i<0 ? esc(text) : esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+query.length))+'</mark>'+esc(text.slice(i+query.length));
+  }
+  const list = document.getElementById('list'), q = document.getElementById('q');
+  function render(query){
+    const lq = query.toLowerCase();
+    const items = arts.filter(a=>!lq || (a.title+' '+a.authors.join(' ')+' '+a.abstract+' '+a.journal+' '+(a.region||'')).toLowerCase().includes(lq));
+    history.replaceState(null,'',query?'?q='+encodeURIComponent(query):location.pathname);
+    document.getElementById('cnt').textContent = items.length+' / '+arts.length+' articles';
+    list.innerHTML = items.map(a=>{
+      const inAb = lq && a.abstract.toLowerCase().includes(lq);
+      let ab = esc(a.abstract);
+      if(inAb){ const i=a.abstract.toLowerCase().indexOf(lq); ab = hl(a.abstract, query); }
+      return `<li class="${inAb?'open':''}"><d>${a.date.slice(0,7)}</d><div><span class=t>${hl(a.title,query)}</span>`+
+        `<a class=au href="${esc(a.link)}" target=_blank>↗</a>`+
+        `<span class=j>${a.authors.map(n=>hl(n,query)).join(', ')} · ${esc(a.journal)}${a.region?' · '+esc(a.region):''}</span>`+
+        `<div class=ab>${ab}</div></div></li>`;
+    }).join('');
+  }
+  list.addEventListener('click',e=>{const t=e.target.closest('.t'); if(t) t.closest('li').classList.toggle('open')});
+  q.addEventListener('input',()=>render(q.value.trim()));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}
+    if(e.key==='Escape'){q.value='';render('');q.blur()}
+  });
+  q.value = new URLSearchParams(location.search).get('q')||'';
+  render(q.value.trim()); q.focus();
+})();
+</script>
+</body>
+</html>
