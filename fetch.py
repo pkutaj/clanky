@@ -36,6 +36,39 @@ def abstract(w):
     pos = sorted((p, t) for t, ps in ii.items() for p in ps)
     return " ".join(t for _, t in pos)
 
+def rec(w):
+    src = (w.get("primary_location") or {}).get("source") or {}
+    if src.get("type") != "journal": return None
+    return {
+        "id": w["id"], "title": (w.get("title") or "").strip(),
+        "authors": [a["author"]["display_name"] for a in w.get("authorships", [])][:12],
+        "date": w.get("publication_date") or "", "journal": src.get("display_name") or "",
+        "link": w.get("doi") or (w.get("primary_location") or {}).get("landing_page_url") or w["id"],
+        "abstract": abstract(w),
+    }
+
+# (openalex source id, needs keyword prefilter?) - dedicated housing journals: take everything, LLM filters
+JOURNALS = [("S39476178", 0), ("S4210233941", 0), ("S6711362", 0), ("S24809831", 0), ("S4210204047", 0),
+            ("S52853039", 0), ("S57862637", 0), ("S194468602", 0),
+            ("S44090634", 1), ("S50366009", 1), ("S79946630", 1), ("S4210206495", 1)]
+
+def journal_candidates(since, max_pages):
+    out = {}
+    for sid, kw in JOURNALS:
+        f = f"primary_location.source.id:{sid},from_publication_date:{since},type:article,has_abstract:true"
+        if kw: f += ",title_and_abstract.search:housing OR homeownership OR renting OR \"leaving home\""
+        for page in range(1, max_pages + 1):
+            p = {"filter": f, "per-page": 100, "page": page, "sort": "publication_date:desc", "mailto": MAILTO}
+            if KEY: p["api_key"] = KEY
+            try: res = get("https://api.openalex.org/works?" + urllib.parse.urlencode(p))
+            except Exception as e:
+                print("journal fetch fail", sid, e, file=sys.stderr); break
+            for w in res.get("results", []):
+                r = rec(w)
+                if r: out[w["id"]] = r
+            if len(res.get("results", [])) < 100: break
+    return out
+
 def candidates(since, budget, until=None):
     out, n = {}, 0
     for q in QUERIES:
@@ -49,15 +82,8 @@ def candidates(since, budget, until=None):
                 print("openalex fail", q, e, file=sys.stderr); n += 1; break
             n += 1
             for w in res.get("results", []):
-                src = (w.get("primary_location") or {}).get("source") or {}
-                if src.get("type") != "journal": continue
-                out[w["id"]] = {
-                    "id": w["id"], "title": (w.get("title") or "").strip(),
-                    "authors": [a["author"]["display_name"] for a in w.get("authorships", [])][:12],
-                    "date": w.get("publication_date") or "", "journal": src.get("display_name") or "",
-                    "link": w.get("doi") or (w.get("primary_location") or {}).get("landing_page_url") or w["id"],
-                    "abstract": abstract(w),
-                }
+                r = rec(w)
+                if r: out[w["id"]] = r
             if len(res.get("results", [])) < 100: break
     return out
 
@@ -88,6 +114,7 @@ def main():
         for y in range(2020, datetime.date.today().year + 1):
             allc.update(candidates(f"{y}-01-01", MAX_REQ // 7, f"{y}-12-31"))
     else: allc = candidates(since, MAX_REQ)
+    allc.update(journal_candidates(since, 8 if (first or "--seed" in sys.argv) else 1))
     cands = {k: v for k, v in allc.items() if k not in seen and v["title"] and v["abstract"]}
     print(f"since {since}: {len(cands)} new candidates")
     todo = list(cands.values()); kept = 0
