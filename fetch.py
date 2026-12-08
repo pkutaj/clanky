@@ -36,12 +36,12 @@ def abstract(w):
     pos = sorted((p, t) for t, ps in ii.items() for p in ps)
     return " ".join(t for _, t in pos)
 
-def candidates(since, budget):
+def candidates(since, budget, until=None):
     out, n = {}, 0
     for q in QUERIES:
         for page in (1, 2, 3):
             if n >= budget: return out
-            f = f"from_publication_date:{since},type:article,has_abstract:true,title_and_abstract.search:{q}"
+            f = f"from_publication_date:{since},{("to_publication_date:"+until+",") if until else ""}type:article,has_abstract:true,title_and_abstract.search:{q}"
             p = {"filter": f, "per-page": 100, "page": page, "sort": "publication_date:desc" if since != START else "relevance_score:desc", "mailto": MAILTO}
             if KEY: p["api_key"] = KEY
             try: res = get("https://api.openalex.org/works?" + urllib.parse.urlencode(p))
@@ -80,8 +80,15 @@ def load(p, d):
 def main():
     arts, seen, st = load(ART, []), set(load(SEEN, [])), load(STATE, {})
     first = "last_run" not in st
-    since = START if first else (datetime.date.fromisoformat(st["last_run"]) - datetime.timedelta(days=14)).isoformat()
-    cands = {k: v for k, v in candidates(since, MAX_REQ).items() if k not in seen and v["title"] and v["abstract"]}
+    since = START if (first or "--seed" in sys.argv) else (datetime.date.fromisoformat(st["last_run"]) - datetime.timedelta(days=14)).isoformat()
+    allc = {}
+    if "--seed" in sys.argv:
+        global QUERIES
+        QUERIES = QUERIES[:4]
+        for y in range(2020, datetime.date.today().year + 1):
+            allc.update(candidates(f"{y}-01-01", MAX_REQ // 7, f"{y}-12-31"))
+    else: allc = candidates(since, MAX_REQ)
+    cands = {k: v for k, v in allc.items() if k not in seen and v["title"] and v["abstract"]}
     print(f"since {since}: {len(cands)} new candidates")
     todo = list(cands.values()); kept = 0
     for i in range(0, len(todo), 20):
@@ -96,7 +103,7 @@ def main():
         json.dump(sorted(seen), open(SEEN, "w")); json.dump(arts, open(ART, "w"), ensure_ascii=False)
     arts.sort(key=lambda a: a["date"], reverse=True)
     json.dump(arts, open(ART, "w"), ensure_ascii=False, indent=1)
-    st["last_run"] = datetime.date.today().isoformat()
+    if "--seed" not in sys.argv: st["last_run"] = datetime.date.today().isoformat()
     json.dump(st, open(STATE, "w"))
     print(f"kept {kept}, total {len(arts)}")
 
