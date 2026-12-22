@@ -1,5 +1,37 @@
 [
  {
+  "id": "https://openalex.org/W7253044949",
+  "title": "The Impact of Childhood Trauma and Denied Support on Housing Instability for Young Adult Care Leavers in Switzerland",
+  "authors": [
+   "Jörg Dittmann",
+   "Delfine d’Huart",
+   "Nils Jenkel",
+   "Cyril Boonmann",
+   "Marc Schmid"
+  ],
+  "date": "2026-12-19",
+  "journal": "Gesellschaft – Individuum – Sozialisation Zeitschrift für Sozialisationsforschung",
+  "link": "https://doi.org/10.26043/giso.2026.2.3",
+  "abstract": "In the existing research literature, homelessness and precarious housing are often viewed through the lens of specific life situations such as poverty, addiction, and mental illness. In light of high rates of homelessness among care leavers, which have been stated in Australian and North American studies, the following article uses the longitudinal study “Youth Welfare Trajectories: Learning from Experiences” (JAEL) to examine the question of experiences of homelessness among care leavers in Switzerland. The study identified that 33% of care leavers (out of a study of 211 persons concerned aged 18–25) had experienced homelessness. This risk is particularly pronounced for care leavers with severe mental health problems and childhood trauma, as care institutions often struggle to meet their needs, making homelessness more likely as they transition out of care. The challenging path to independent living for mentally stressed and traumatised care leavers is evident not only by their distinctive experiences of homelessness, but also by their difficult economic living conditions. Given the detrimental consequences of chronic homelessness, the findings suggest that there should be greater preventative investment in out-of-home placements in line with the following objectives: 1) Reduce the mental health problems of children and young people who are placed outside of residential care; 2) support young people with mental health problems to successfully transition from residential or foster care placements to stable housing; 3) improve the long-term economic status of care leavers.",
+  "region": "EU"
+ },
+ {
+  "id": "https://openalex.org/W7253060674",
+  "title": "The Experience of External Control by Support Services as a “Prelude” to Street Careers in Germany",
+  "authors": [
+   "Wolfgang Schneider",
+   "Christof Beckmann",
+   "Corinna Butzin",
+   "Cora Herrmann",
+   "Menno Baumann"
+  ],
+  "date": "2026-12-19",
+  "journal": "Gesellschaft – Individuum – Sozialisation Zeitschrift für Sozialisationsforschung",
+  "link": "https://doi.org/10.26043/giso.2026.2.4",
+  "abstract": "This article examines homeless and housing-insecure youth and young adults, focusing on their experiences with the youth welfare office and with adjacent institutions. It presents findings from three research projects containing interviews of young people with “street experiences.” The data were subjected to a joint analysis. From their subjective perspective, the young people perceive the German youth welfare offices and residential care facilities not as support, but as expressions of external control. Although the young individuals express a desire for change, they are reluctant to meet the conditional requirements of the support system. Life on the street is frequently perceived as the “lesser evil” and is preferred over the services provided by child and children’s services. At the same time, they use low-threshold services such as emergency shelters or day-structuring programs, where the interviewees feel recognized and accepted as individuals. Finally, the article raises questions generated from the insights of the described data.",
+  "region": "EU"
+ },
+ {
   "id": "https://openalex.org/W7240943704",
   "title": "Different tenures, different stories: the unequal economics of housing markets and well-being among young Europeans adults",
   "authors": [
