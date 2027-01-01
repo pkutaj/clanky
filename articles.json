@@ -1,5 +1,32 @@
 [
  {
+  "id": "https://openalex.org/W7255386500",
+  "title": "An Exploratory M-AHP Analysis of Housing Decision Priorities among Generation Z Respondents in Wrocław, Poland",
+  "authors": [
+   "Chunyarat Nititerapad",
+   "Jan K. Kazak"
+  ],
+  "date": "2026-12-31",
+  "journal": "Habitat International",
+  "link": "https://doi.org/10.1016/j.habitatint.2026.104069",
+  "abstract": "Housing affordability pressures and constrained supply increasingly complicate the transition to independent living for young adults in European cities. While existing research extensively examines determinants of housing tenure, less is known about how prospective buyers and renters within Generation Z prioritise competing housing attributes once a tenure intention is formed. Drawing on a survey of 80 Generation Z master's students in Wrocław, Poland, this exploratory study applies a Modified Analytic Hierarchy Process (M-AHP) to evaluate housing decision priorities across five criteria and 20 factors, comparing prospective buyers and renters. The findings reveal that financial considerations, particularly apartment price or rent, remain the dominant driver, closely complemented by transparent digital information channels (official websites) and physical construction quality. Notably, prospective buyers and renters share a consistent core priority structure rather than divergent decision frameworks, suggesting that affordability, reliable information, and verifiable quality represent universal value drivers for this cohort. Methodologically, comparing M-AHP against a simpler ranking benchmark demonstrates that its primary scholarly contribution lies in hierarchically organising criterion, local, and global priorities rather than altering factor rankings. These insights contribute to the broader literature on youth housing transitions in ownership-oriented Central and Eastern European markets and offer exploratory guidance for transparent housing communication and policy design.",
+  "region": "EU"
+ },
+ {
+  "id": "https://openalex.org/W7255415900",
+  "title": "Homemaking Practices of Young Adults in Precarious Situations: Rethinking Housing First in Ghent",
+  "authors": [
+   "Vincent Van Praet",
+   "Els Vervloesem",
+   "Pascal De Decker"
+  ],
+  "date": "2026-12-31",
+  "journal": "Language, Literature, and Interdisciplinary Studies",
+  "link": "https://doi.org/10.71106/uter8409",
+  "abstract": "The city of Ghent’s ROOF-action plan aims to end homelessness by 2040 (Vanden Broucke 3). However, the feasibility of this commitment is critically under-mined by the structural precarity faced by youth younger than 25, who constitute one in five of the homeless population (Dewanckel et al. 14). This crisis highlights a systemic flaw in the current housing provision, as evidenced by the underrepresentation of the perspectives of young adults in housing research (Verstraete et al. 21). Consequently, this paper argues that tackling youth homelessness necessitates an analytical framework that adopts a more comprehensive approach. This framework understands housing not simply as a dwelling, but as an integral component of a wider socio-spatial infrastructure, where young adults simultaneously deal with the complexities of their housing and care needs. Drawing on Lefebvre’s place-based perspective, the paper explores how young adults navigate the urban infrastructure of Ghent. The study highlights the fields of tension between the exclusionary mechanisms embedded within policy and planning practices, and the ‘lived experiences’ of these young adults. Using mixed methods—specifically spatial analysis of living environments, critical review of housing and care policies, and ethnographic fieldwork—the research examines both residential conditions and the broader infrastructures that support or fail young adults. The paper exposes the exclusionary mechanisms embedded in housing policy and urban planning. The paper aims to develop empirically founded insights in order to arrive at a revised, youth-sensitive, and place-based interpretation of the Housing First principle.",
+  "region": "EU"
+ },
+ {
   "id": "https://openalex.org/W7254070132",
   "title": "Trayectorias vitales erosionadas en la juventud y bienestar social: análisis interseccional en clave de precariedad sociolaboral y acceso a la vivienda",
   "authors": [
